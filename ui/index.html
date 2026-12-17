@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'">
+<title>MockLocal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong>MockLocal</strong>
+  <span id="state" class="pill">Starting…</span>
+  <span class="grow"></span>
+  <button id="trust">Trust certificate</button>
+  <button id="reveal">Show certificate</button>
+  <button id="proxy">Stop proxy</button>
+  <button id="system" class="primary">Capture Mac traffic</button>
+</header>
+<div id="error" hidden></div>
+<main>
+  <aside>
+    <div class="bar"><h2>Rules</h2><button id="add">New rule</button></div>
+    <ul id="rules"></ul>
+  </aside>
+  <section id="editor">
+    <p id="empty">Create a rule to choose which URL to capture and what to return.</p>
+    <form id="form" hidden>
+      <div class="row">
+        <label class="grow">Name<input name="name"></label>
+        <label class="check"><input type="checkbox" name="enabled">Enabled</label>
+      </div>
+      <div class="row">
+        <label>Method<select name="method"><option>ANY</option><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select></label>
+        <label>Match<select name="matchType"><option value="contains">URL contains</option><option value="exact">URL equals</option><option value="wildcard">Wildcard (*)</option><option value="regex">Regex</option></select></label>
+        <label class="grow">URL<input name="pattern" placeholder="https://api.example.com/v1/users" spellcheck="false"></label>
+      </div>
+      <p id="hint" class="hint"></p>
+      <div class="row">
+        <label>Request body<select name="bodyMatchType"><option value="contains">contains</option><option value="regex">matches regex</option></select></label>
+        <label class="grow">Text (empty = any body)<input name="bodyPattern" placeholder="query Company" spellcheck="false"></label>
+      </div>
+      <label>Action<select name="action"><option value="mock">Replace the response</option><option value="capture">Capture only (real server answers)</option></select></label>
+      <fieldset id="mock">
+        <div class="row">
+          <label>Status<input name="status" type="number" min="100" max="599"></label>
+          <label class="grow">Content type<input name="contentType" spellcheck="false"></label>
+          <label>Delay (ms)<input name="delayMs" type="number" min="0"></label>
+        </div>
+        <label>Body<textarea name="body" rows="9" spellcheck="false"></textarea></label>
+        <label>Extra headers, one per line<textarea name="headers" rows="2" spellcheck="false" placeholder="retry-after: 30"></textarea></label>
+        <label class="check"><input type="checkbox" name="cors">Add CORS headers and answer preflight requests</label>
+      </fieldset>
+      <button type="button" id="delete" class="danger">Delete rule</button>
+    </form>
+  </section>
+  <section id="traffic">
+    <div class="bar">
+      <h2>Traffic</h2>
+      <label class="check"><input type="checkbox" id="logAll">Include non-matching</label>
+      <button id="clear">Clear</button>
+    </div>
+    <ul id="log"></ul>
+    <div id="detail"></div>
+  </section>
+</main>
+<script src="renderer.js"></script>
+</body>
+</html>

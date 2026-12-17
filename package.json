@@ -1,0 +1,21 @@
+{
+  "name": "mocklocal",
+  "version": "1.0.0",
+  "description": "Capture and mock HTTP(S) responses on macOS",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "build": "electron-packager . MockLocal --platform=darwin --out=dist --overwrite --ignore=^/test --ignore=^/dist && codesign --force --deep --sign - dist/MockLocal-darwin-*/MockLocal.app"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "mockttp": "^4.7.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.7.0"
+  },
+  "private": true
+}
